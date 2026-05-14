@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронювання столика</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .booking {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .booking h1 {
+            color: orange;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .booking input,
+        .booking button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .booking input {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .booking button {
+            background: orange;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .modal-box h2 {
+            color: orange;
+            margin-bottom: 10px;
+        }
+
+        .modal-box button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: orange;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">Головна</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">Про нас</a>
+    <a href="booking.html">Бронь</a>
+</header>
+
+<main>
+
+    <div class="booking">
+        <h1>Бронювання столика</h1>
+
+        <input type="text" id="name" placeholder="Ваше ім'я">
+        <input type="tel" id="phone" placeholder="Телефон">
+        <input type="date" id="date">
+        <input type="number" id="people" placeholder="Кількість гостей">
+
+        <button onclick="submitBooking()">Забронювати</button>
+    </div>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2>Дякуємо!</h2>
+        <p>Ваше бронювання прийнято. Ми зв’яжемось з вами найближчим часом.</p>
+        <button onclick="closeModal()">Ок</button>
+    </div>
+</div>
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-col">
+            <h4>Laperouse</h4>
+        </div>
+
+        <div class="footer-col">
+            <h4>Навігація</h4>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="about.html">Про нас</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>Київ, вул. Володимирська, 4Б</p>
+            <p>+380 00 000 00 00</p>
+            <p>support@laperouse.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Ресторан. Усі права захищені.</p>
+    </div>
+
+</footer>
+
+<script>
+    class Booking {
+        constructor(name, phone, date, people) {
+            this.name = name;
+            this.phone = phone;
+            this.date = date;
+            this.people = people;
+        }
+
+        isValid() {
+            return (
+                this.name.trim() !== "" &&
+                this.phone.trim() !== "" &&
+                this.date.trim() !== "" &&
+                this.people.trim() !== ""
+            );
+        }
+    }
+
+    function submitBooking() {
+        const booking = new Booking(
+            document.getElementById("name").value,
+            document.getElementById("phone").value,
+            document.getElementById("date").value,
+            document.getElementById("people").value
+        );
+
+        if (!booking.isValid()) {
+            alert("Будь ласка, заповніть усі поля");
+            return;
+        }
+
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

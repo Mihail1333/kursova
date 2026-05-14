@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню ресторану</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: url('img/blurred-restaurant-scene-free-photo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main { flex: 1; }
+
+    .card { cursor: pointer; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-box {
+      display: flex;
+      max-width: 850px;
+      width: 100%;
+      background: #1c1c1c;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .modal-left { width: 50%; }
+
+    .modal-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-right {
+      width: 50%;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-right h2 {
+      color: orange;
+      margin-bottom: 15px;
+    }
+
+    .modal-right p {
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 15px;
+      white-space: pre-line;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 15px;
+      border: none;
+      background: orange;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .modal-box { flex-direction: column; }
+      .modal-left, .modal-right { width: 100%; }
+      .modal-left img { height: 250px; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">Головна</a>
+  <a href="menu.html">Меню</a>
+  <a href="about.html">Про нас</a>
+  <a href="booking.html">Бронь</a>
+</header>
+
+<main>
+
+  <div class="container">
+
+    <h1>Меню ресторану</h1>
+
+    <h2>М’ясні страви</h2>
+
+    <div class="menu-grid">
+
+      <div class="card" onclick="openModal('steak')">
+        <img src="img/steyk.jfif">
+        <h3>Стейк з яловичини</h3>
+        <p>Соковитий стейк з гарніром 300г</p>
+        <span>750 грн</span>
+      </div>
+
+      <div class="card" onclick="openModal('veal')">
+        <img src="img/6fcxn5---c2x1x50px66p-rc-up--cbf0063930393a9a34648f6652cb7669.jpg">
+        <h3>Телятина, запечена у фользі</h3>
+        <p>Запечена телятина з овочами та соусом 280г</p>
+        <span>420 грн</span>
+      </div>
+
+    </div>
+
+    <h2>Паста</h2>
+
+    <div class="menu-grid">
+
+      <div class="card" onclick="openModal('pasta')">
+        <img src="img/unnamed.jpg">
+        <h3>Паста Карбонара</h3>
+        <p>Класична італійська паста 250г</p>
+        <span>280 грн</span>
+      </div>
+
+    </div>
+
+    <h2>Десерти</h2>
+
+    <div class="menu-grid">
+
+      <div class="card" onclick="openModal('tiramisu')">
+        <img src="img/classic-tiramisu-dessert-ceramic-plate_220507-15778.avif">
+        <h3>Тірамісу</h3>
+        <p>Ніжний італійський десерт 180г</p>
+        <span>180 грн</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+
+    <div class="modal-left">
+      <img id="modal-img">
+    </div>
+
+    <div class="modal-right">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="close-btn" onclick="closeModal()">Закрити</button>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h4>Laperouse</h4>
+      <p>Вишукана кухня, якісні інгредієнти та високий рівень сервісу. Ми створюємо гастрономічний досвід, а не просто страви.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навігація</h4>
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="menu.html">Меню</a></li>
+        <li><a href="about.html">Про нас</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <p>Київ, вул. Володимирська, 4Б</p>
+      <p>+380 00 000 00 00</p>
+      <p>support@laperouse.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Ресторан. Усі права захищені.</p>
+  </div>
+
+</footer>
+
+<script>
+  class Dish {
+    constructor(img, title, text) {
+      this.img = img;
+      this.title = title;
+      this.text = text;
+    }
+  }
+
+  const dishes = {
+    steak: new Dish(
+            "img/steyk.jfif",
+            "Стейк з яловичини",
+            "Вага: 300 г\nСклад: яловичина преміум класу\nПрожарка: medium / well done\nПодача: овочі гриль, соус BBQ"
+    ),
+
+    veal: new Dish(
+            "img/6fcxn5---c2x1x50px66p-rc-up--cbf0063930393a9a34648f6652cb7669.jpg",
+            "Телятина, запечена у фользі",
+            "Вага: 280 г\nСклад: телятина, овочі\nСоус: вершковий\nМетод: запікання"
+    ),
+
+    pasta: new Dish(
+            "img/unnamed.jpg",
+            "Паста Карбонара",
+            "Вага: 250 г\nСклад: паста, бекон, вершки, пармезан"
+    ),
+
+    tiramisu: new Dish(
+            "img/classic-tiramisu-dessert-ceramic-plate_220507-15778.avif",
+            "Тірамісу",
+            "Вага: 180 г\nСклад: маскарпоне, кава, какао"
+    )
+  };
+
+  function openModal(type) {
+    const d = dishes[type];
+    if (!d) return;
+
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modal-img").src = d.img;
+    document.getElementById("modal-title").innerText = d.title;
+    document.getElementById("modal-text").innerText = d.text;
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  window.onclick = function(e) {
+    if (e.target.id === "modal") closeModal();
+  }
+</script>
+
+</body>
+</html>
